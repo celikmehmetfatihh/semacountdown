@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sema & Fatih</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#111827,#1e293b,#0f172a);
+    color:white;
+    overflow:hidden;
+}
+
+body::before{
+    content:"";
+    position:absolute;
+    width:600px;
+    height:600px;
+    background:#3b82f620;
+    border-radius:50%;
+    filter:blur(120px);
+    top:-150px;
+    left:-150px;
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:#8b5cf620;
+    border-radius:50%;
+    filter:blur(120px);
+    bottom:-150px;
+    right:-150px;
+}
+
+.card{
+    position:relative;
+    z-index:2;
+    width:min(90%,800px);
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:30px;
+    padding:50px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+
+h1{
+    font-size:3rem;
+    font-weight:700;
+}
+
+h2{
+    margin-top:12px;
+    font-weight:300;
+    color:#d6d6d6;
+}
+
+#countdown{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+    margin:50px 0;
+}
+
+.box{
+    min-width:120px;
+}
+
+.number{
+    font-size:3rem;
+    font-weight:700;
+}
+
+.label{
+    margin-top:5px;
+    opacity:.7;
+}
+
+.footer{
+    font-size:1.15rem;
+    color:#ececec;
+    font-weight:300;
+    letter-spacing:.5px;
+}
+
+@media(max-width:700px){
+
+.card{
+padding:35px 20px;
+}
+
+h1{
+font-size:2.1rem;
+}
+
+.number{
+font-size:2.2rem;
+}
+
+.box{
+min-width:90px;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<h1>Sema & Fatih</h1>
+
+<h2>Bir sonraki buluşmaya kalan süre</h2>
+
+<div id="countdown">
+
+<div class="box">
+<div class="number" id="days">0</div>
+<div class="label">Gün</div>
+</div>
+
+<div class="box">
+<div class="number" id="hours">0</div>
+<div class="label">Saat</div>
+</div>
+
+<div class="box">
+<div class="number" id="minutes">0</div>
+<div class="label">Dakika</div>
+</div>
+
+<div class="box">
+<div class="number" id="seconds">0</div>
+<div class="label">Saniye</div>
+</div>
+
+</div>
+
+<div class="footer">
+Özledim.
+</div>
+
+</div>
+
+<script>
+
+const target = new Date("2026-07-11T19:00:00").getTime();
+
+function update(){
+
+const now = new Date().getTime();
+const diff = target-now;
+
+if(diff<=0){
+
+document.querySelector(".card").innerHTML=`
+<h1>Sema & Fatih</h1>
+<h2>Beklemek bitti.</h2>
+`;
+
+return;
+}
+
+const d=Math.floor(diff/(1000*60*60*24));
+const h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+const m=Math.floor((diff%(1000*60*60))/(1000*60));
+const s=Math.floor((diff%(1000*60))/1000);
+
+days.textContent=d;
+hours.textContent=h;
+minutes.textContent=m;
+seconds.textContent=s;
+
+}
+
+update();
+setInterval(update,1000);
+
+</script>
+
+</body>
+</html>
