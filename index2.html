@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sema & Fatih</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(180deg,#fff8d6,#ffe98a);
+position:relative;
+}
+
+.cloud{
+position:absolute;
+background:white;
+border-radius:100px;
+opacity:.6;
+animation:float 30s linear infinite;
+}
+
+.cloud::before,
+.cloud::after{
+content:"";
+position:absolute;
+background:white;
+border-radius:50%;
+}
+
+.cloud::before{
+width:50px;
+height:50px;
+left:10px;
+top:-20px;
+}
+
+.cloud::after{
+width:70px;
+height:70px;
+right:15px;
+top:-30px;
+}
+
+.c1{
+width:180px;
+height:60px;
+top:10%;
+left:-200px;
+animation-duration:35s;
+}
+
+.c2{
+width:150px;
+height:55px;
+top:25%;
+left:-300px;
+animation-duration:45s;
+animation-delay:10s;
+}
+
+@keyframes float{
+from{
+transform:translateX(0);
+}
+to{
+transform:translateX(calc(100vw + 400px));
+}
+}
+
+.chick{
+position:absolute;
+font-size:65px;
+animation:bounce 2.2s ease-in-out infinite;
+user-select:none;
+}
+
+.chick:nth-child(3){
+left:40px;
+bottom:30px;
+}
+
+.chick:nth-child(4){
+right:40px;
+top:40px;
+animation-delay:.8s;
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-18px);
+}
+}
+
+.card{
+
+width:min(92%,820px);
+
+background:rgba(255,255,255,.72);
+
+backdrop-filter:blur(12px);
+
+border-radius:30px;
+
+padding:45px;
+
+text-align:center;
+
+box-shadow:0 20px 50px rgba(0,0,0,.15);
+
+}
+
+h1{
+font-size:3rem;
+color:#444;
+margin-bottom:10px;
+}
+
+h2{
+font-weight:400;
+color:#666;
+margin-bottom:45px;
+}
+
+.countdown{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.box{
+width:120px;
+}
+
+.num{
+font-size:3rem;
+font-weight:700;
+color:#ff9800;
+}
+
+.label{
+margin-top:8px;
+color:#666;
+font-size:15px;
+}
+
+#finish{
+display:none;
+font-size:2rem;
+font-weight:600;
+color:#444;
+}
+
+@media(max-width:700px){
+
+h1{
+font-size:2.1rem;
+}
+
+.box{
+width:90px;
+}
+
+.num{
+font-size:2.2rem;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+
+<div class="chick">🐥</div>
+<div class="chick">🐥</div>
+
+<div class="card">
+
+<h1>Sema & Fatih</h1>
+
+<h2>Bir sonraki buluşmaya kalan süre</h2>
+
+<div class="countdown" id="countdown">
+
+<div class="box">
+<div class="num" id="days">0</div>
+<div class="label">Gün</div>
+</div>
+
+<div class="box">
+<div class="num" id="hours">0</div>
+<div class="label">Saat</div>
+</div>
+
+<div class="box">
+<div class="num" id="minutes">0</div>
+<div class="label">Dakika</div>
+</div>
+
+<div class="box">
+<div class="num" id="seconds">0</div>
+<div class="label">Saniye</div>
+</div>
+
+</div>
+
+<div id="finish">
+Buluşma vakti.
+</div>
+
+</div>
+
+<script>
+
+const target=new Date("2026-07-11T19:00:00").getTime();
+
+function update(){
+
+const now=new Date().getTime();
+
+const diff=target-now;
+
+if(diff<=0){
+
+document.getElementById("countdown").style.display="none";
+document.getElementById("finish").style.display="block";
+
+return;
+
+}
+
+const d=Math.floor(diff/(1000*60*60*24));
+const h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+const m=Math.floor((diff%(1000*60*60))/(1000*60));
+const s=Math.floor((diff%(1000*60))/1000);
+
+days.textContent=d;
+hours.textContent=h;
+minutes.textContent=m;
+seconds.textContent=s;
+
+}
+
+update();
+
+setInterval(update,1000);
+
+</script>
+
+</body>
+</html>
